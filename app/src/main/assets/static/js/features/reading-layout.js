@@ -154,6 +154,7 @@
             style.textContent = `
                 html,body {overflow-anchor:none;}
                 .RichText img,.ztext img,.content-wrap img,[data-hydrogen-reading-image] {max-width:100%!important;height:auto!important;width:auto!important;max-height:var(--hydrogen-image-height)!important;object-fit:contain;}
+                img[data-hydrogen-sized-picture] {width:min(100%,var(--hydrogen-picture-width),calc(var(--hydrogen-image-height) * var(--hydrogen-picture-ratio)))!important;}
                 [data-hydrogen-image-block] {margin-top:calc(var(--hydrogen-base-margin,0px) + var(--hydrogen-page-gap,0px))!important;}
                 #hydrogen-page-tail {display:block;clear:both;width:1px;margin:0!important;padding:0!important;border:0!important;pointer-events:none;flex-shrink:0;}
             `;

@@ -1,7 +1,9 @@
 # Hydrogen
 
-本 fork 提供 `0.6145-eink` 墨水屏版：主页与日报等列表/正文统一翻页、正文图片完整落页、原图分段查看、末页留白与文末评论。
+本 fork 提供 `0.6146-eink` 墨水屏版：主页与日报等列表/正文统一翻页、正文图片完整落页、原图分段查看、末页留白与文末评论。
 使用与构建说明见 [墨水屏按键阅读](docs/eink-reading.md)。
+
+[下载墨水屏版 APK](https://github.com/mofanke/Hydrogen/releases/tag/eink-v0.6146)
 
 > ⚠️ **项目维护延缓**  
 >

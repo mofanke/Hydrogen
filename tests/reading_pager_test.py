@@ -146,6 +146,47 @@ class ReadingPagerTest(unittest.TestCase):
         self.turn(1)
         self.assertLessEqual(self.page.locator('#long').bounding_box()['y']+r['height'],0.5)
         self.assertGreaterEqual(self.page.locator('#after').bounding_box()['y'],-0.5)
+    def test_image_at_step_height_does_not_keep_moving_to_later_pages(self):
+        self.fixture()
+        self.page.evaluate("""() => {
+            document.querySelector('#p15').insertAdjacentHTML('afterend',
+                '<figure style="margin:0"><img id="edge"></figure>');
+            edge.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="580"/>');
+        }""")
+        self.page.wait_for_function('edge.naturalWidth > 0')
+        self.turn(1)
+        box=self.page.locator('#edge').bounding_box()
+        self.assertGreaterEqual(box['y'],0)
+        self.assertLessEqual(box['y']+box['height'],640)
+        self.turn(1)
+        self.assertLessEqual(self.page.locator('#edge').bounding_box()['y']+box['height'],0.5)
+        self.assertGreaterEqual(self.page.locator('#p16').bounding_box()['y'],0)
+
+    def test_answer_long_image_reserves_same_page_before_and_after_load(self):
+        self.fixture()
+        self.page.evaluate("""() => {
+            document.querySelector('#p15').insertAdjacentHTML('afterend',
+                '<figure style="margin:0"><img id="lateTall" data-rawwidth="930" data-rawheight="1920"></figure>');
+        }""")
+        self.install_content()
+        self.turn(1)
+        before=self.page.locator('#lateTall').bounding_box()
+        self.assertGreater(before['height'],500)
+        self.assertGreaterEqual(before['y'],0)
+        self.assertLessEqual(before['y']+before['height'],640)
+        self.page.evaluate("""() => {
+            lateTall.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1486"/>');
+        }""")
+        self.page.wait_for_function('lateTall.naturalWidth > 0')
+        self.page.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
+        after=self.page.locator('#lateTall').bounding_box()
+        self.assertAlmostEqual(before['height'],after['height'],delta=1)
+        self.assertAlmostEqual(before['y'],after['y'],delta=1)
+        self.assertAlmostEqual(after['width']/after['height'],930/1920,places=2)
+        self.turn(1)
+        self.assertLessEqual(self.page.locator('#lateTall').bounding_box()['y']+after['height'],0.5)
+        self.assertGreaterEqual(self.page.locator('#p16').bounding_box()['y'],0)
+
     def test_reload_of_paging_script_keeps_reverse_page_history(self):
         self.fixture()
         first=self.turn(1)

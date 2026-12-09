@@ -20,8 +20,9 @@
             if (direction > 0) {
                 if (current + page.height >= end - 0.5) { expected = current; layoutRevision = rev; return current; }
                 target = index + 1 < history.length ? history[index + 1] : current + page.step;
-                const large = page.pending.find(p => p.height > page.height - page.overlap);
-                if (large) target = Math.max(target,Math.floor(large.top));
+                // 翻页落点预留的文字重叠不能挤掉下一屏的整张图片。
+                const picture = page.pending.find(p => p.bottom > target + page.height + 0.5);
+                if (picture) target = Math.max(target, Math.floor(picture.top));
             } else {
                 target = index > 0 ? history[index - 1] : Math.max(0,current - page.step);
             }

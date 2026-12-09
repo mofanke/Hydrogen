@@ -46,7 +46,14 @@
             tracked.add(img);
             const width = Number(img.getAttribute('data-rawwidth') || img.getAttribute('width'));
             const height = Number(img.getAttribute('data-rawheight') || img.getAttribute('height'));
-            if (width > 0 && height > 0) img.style.aspectRatio = `${width}/${height}`;
+            if (Number.isFinite(width) && width > 0 && Number.isFinite(height) && height > 0) {
+                img.style.aspectRatio = `${width}/${height}`;
+                if (height >= 32 && !/equation/.test(img.getAttribute('data-original') || img.src)) {
+                    img.setAttribute('data-hydrogen-sized-picture', '');
+                    img.style.setProperty('--hydrogen-picture-width', `${width}px`);
+                    img.style.setProperty('--hydrogen-picture-ratio', width / height);
+                }
+            }
             img.addEventListener('load', schedule);
             if (resize) resize.observe(img);
         }
